@@ -1,6 +1,4 @@
 
-# Getting Started
-
 ## Adding a Repository
 
 A backrest repository maps to the concept of a restic repository (and is indeed a restic repo under-the-hood). A repository is a location where backrest will store your backups.
