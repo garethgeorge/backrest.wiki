@@ -20,14 +20,14 @@ Available notification services are
 Most hooks will generate either a notification or execute a script. The script / notification is typically formatted as a Go template. The https://pkg.go.dev/text/template docs provide a very technical overview of Go template capabilities. See below for info about the available variables and for some examples.
 
 Variables
- * Event:v1.Hook_Condition - the event that triggered the backup. This is an enum. Values are one of: Hook_CONDITION_SNAPSHOT_START, Hook_CONDITION_SNAPSHOT_END, Hook_CONDITION_ANY_ERROR, Hook_CONDITION_SNAPSHOT_ERROR .
- * Task:string - the name of the task that triggered the hook (e.g. `one time backup for plan "foo"`
- * Repo:v1.Repo - the repo that triggered the backup. This is a struct. Access the name as `{{ .Repo.Id }}`
- * Plan:v1.Plan - the plan that triggered the backup. This is a struct. Access the name as `{{ .Plan.Id }}`
- * SnapshotId:string - the snapshot ID associated with the operation or empty string if none is associated.
- * SnapshotStats:restic.BackupProgressEntry - summary of the current backup operation. This is a struct. See examples below for details.
- * CurTime:time.Time - the current time. This is a struct. Format as `{{ .FormatTime .CurTime }}`.
- * Error:string - the error message if an error occurred, or empty string if successful.
+ * `Event:v1.Hook_Condition` - the event that triggered the backup. This is an enum. Values are one of: Hook_CONDITION_SNAPSHOT_START, Hook_CONDITION_SNAPSHOT_END, Hook_CONDITION_ANY_ERROR, Hook_CONDITION_SNAPSHOT_ERROR .
+ * `Task:string` - the name of the task that triggered the hook (e.g. `one time backup for plan "foo"`
+ * `Repo:v1.Repo` - the repo that triggered the backup. This is a struct. Access the name as `{{ .Repo.Id }}`
+ * `Plan:v1.Plan` - the plan that triggered the backup. This is a struct. Access the name as `{{ .Plan.Id }}`
+ * `SnapshotId:string` - the snapshot ID associated with the operation or empty string if none is associated.
+ * `SnapshotStats:restic.BackupProgressEntry` - summary of the current backup operation. This is a struct. See examples below for details.
+ * `CurTime:time.Time` - the current time. This is a struct. Format as `{{ .FormatTime .CurTime }}`.
+ * `Error:string` - the error message if an error occurred, or empty string if successful.
 
 Functions
  
