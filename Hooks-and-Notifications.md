@@ -70,3 +70,36 @@ Backup Statistics:
 {{ end }}
 {{ end }}
 ```
+
+
+## Hooks in Docker
+
+Docker supports notification services out of the box, but command hooks will fail as the Docker image for Backrest is built without any other executables (e.g. a shell to run commands). To support custom command hooks, build a custom docker image. 
+
+This can be done by creating a new dockerfile e.g. backrest.Dockerfile 
+
+```Docker
+FROM garethgeorge/backrest:latest AS backrest
+FROM ubuntu:14.04 AS ubuntu
+# ensure that tmp dir exists
+COPY --from=backrest /tmp /tmp
+# ensure that SSL certs are available
+COPY --from=backrest /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=backrest /backrest /backrest
+RUN apt-get update
+RUN apt-get install -y curl bash
+# and any other binaries you'd like!
+ENTRYPOINT ["/backrest"]
+```
+
+You can also additionally configure docker-compose with awareness of your custom builder 
+
+```yaml
+services:
+  backend:
+    image: custombackrest
+    build:
+      dockerfile: ./backrest.Dockerfile
+```
+
+Builds are then executed with `docker compose build` instead of `docker compose pull` to update your custom image.
