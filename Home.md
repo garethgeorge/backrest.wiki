@@ -29,13 +29,27 @@ To add a repository, click the "Add Repository" button on the side nav. You will
 **Hooks** hooks are actions that can be configured in response to backup lifecycle events. See the hooks page of the wiki for more details.
 
 
-
-
 ## Adding a Plan
 
 A plan is a new concept introduced by backrest. A plan is a set of rules for backing up data. A plan can be configured to backup one or more directories to a single repository. Each plan has it's own schedule and retention policy controlling when backups are run and how long backups are kept.
 
 To add a plan, click the "Add Plan" button on the side nav. You will be prompted to enter a name for the plan and select a repository to backup to. You will then be prompted to select one or more directories to backup. A default retention policy is given but you can also pick between time based retention or keeping a configurable number of snapshots. 
+
+### Plan Options
+
+**Plan Name** the plan name is immutable after creation, choose carefully. Organizationally it can help to choose a name that includes the type of storage or a short form of the name of the repo that will be used. E.g. to backup "Documents" directory to "b2storage" you might create a plan named "b2-documents" or similar.
+
+**Repository** the repository that this plan will operate on. This is immutable after creation.
+
+**Paths** a list of paths to include in backups. 
+
+**Excludes** a list of paths to exclude from backup operations. These can be fully qualified paths (e.g. /foo/bar/baz) or wildcard paths (e.g. `*node_modules*`). See the [restic docs](https://restic.readthedocs.io/en/latest/040_backup.html#excluding-files) on excluding files for more details. Files listed in excludes map to restic's `--excludes` flag.
+
+**Schedule** the schedule on which backups will run. This is expressed in cron format (configurable visually in the webui). 
+
+**Retention Policy** the duration that snapshots are retained for. This is enforced by running `restic forget` after each backup operation if a retention policy is specified. This can be set to none for append only repos or if you'd like to manage your own retention (e.g. run forget manually). Setting some retention policy is recommended to avoid the snapshot history growing without bound. Retention may be configured either based on count or bucketed by time period. See [the restic docs](https://restic.readthedocs.io/en/latest/060_forget.html#removing-snapshots-according-to-a-policy) to understand more about these policy options. 
+
+**Hooks** hooks are actions that can be configured in response to backup lifecycle events. See the hooks page of the wiki for more details.
 
 ## Running a Backup
 
