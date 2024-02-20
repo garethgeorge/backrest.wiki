@@ -1,9 +1,35 @@
-
 ## Adding a Repository
 
 A backrest repository maps to the concept of a restic repository (and is indeed a restic repo under-the-hood). A repository is a location where backrest will store your backups.
 
 To add a repository, click the "Add Repository" button on the side nav. You will be prompted to enter a name for the repository and a path to the repository. The path can be a local path or a remote path (e.g. an S3 bucket). See the [restic docs](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) for more details on the types of repositories that restic supports. Backrest allows you to configure environment variables which should be used to pass additional credentials for remote repositories. For example, if you are using an S3 bucket, you can configure the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables to pass your AWS credentials to restic.
+
+### Repository Options
+
+**Repo Name** the repository name is immutable after creation, choose carefully. Organizationally, it can help to choose a name that conveys the storage type and the semantics of the storage. E.g. a bucket named "foo" on backblaze might lend itself to a repo named "b2-foo".
+
+**Repo URI** identifies the location where the repo's data is stored. This corresponds to the URI used by restic. See [the restic docs](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) for more repo types. For common storage providers this looks like:
+
+ * Backblaze: `b2:yourbucket` or `b2:yourbucket/pathprefix`
+ * AWS S3 (or S3 compatible storage): `s3:yourbucket` or `s3:yourbucket/pathprefix`
+ * Local path: `/mnt/backupdisk/repo1`.
+
+**Environment Variables** environment variables provide additional configuration to restic (typically related to credentials for the storage provider). Common examples are 
+ 
+ * For S3 storage set: `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` 
+ * For B2 storage set: `B2_ACCOUNT_ID` and `B2_ACCOUNT_KEY`
+
+**Flags** additional flags to provide to restic. At the moment only presence flags are supported. Common usage might include:
+ 
+ * `--force` will force rereading all files on each backup rather than relying on metadata (e.g. last modified time). This can be much slower.
+ * `--one-file-system` will prevent restic crossing filesystem boundaries.
+
+**Prune Policy** specifies how often prune operations run on the repository. For more details about prune operations see [the restic docs](https://restic.readthedocs.io/en/latest/060_forget.html). The prune policy configures a shortest time between consecutive prunes in days (checked each time a forget operation runs) and a max unused percentage which specifies how much data can be unused in a pack file before it is "repacked". Setting lower values reduces dead space in the repository at the cost of downloading / reuploading pack files. Low values may be good for local storage but overly aggressive values may incur additional fees for providers that charge for egress bandwidth.
+
+**Hooks** hooks are actions that can be configured in response to backup lifecycle events. See the hooks page of the wiki for more details.
+
+
+
 
 ## Adding a Plan
 
