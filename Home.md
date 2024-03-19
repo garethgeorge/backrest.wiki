@@ -55,6 +55,19 @@ To add a plan, click the "Add Plan" button on the side nav. You will be prompted
 
 Backups are run automatically based on the scheduled specified in your plan. You may additionally click the "Backup Now" button on the plan page to run a backup immediately. You can additionally trigger an immediate "Prune Now" or "Unlock Now" operation from the plan page, these operations are also run automatically in the course of a backup cycle but can be run manually if needed.
 
+## Authentication
+
+Backrest requires authentication by default. This is to protect your data as backrest listens on all interfaces e.g. `0.0.0.0:9898`. 
+
+### Disabling Authentication (Dangerous)
+
+If you are sure you want to disable authentication, this can be done by adding a special user with the default credentials that backrest first tries on connection. That is:
+ 
+ * Username: `default`
+ * Password: `password`
+
+If any user with these credentials exists, backrest will automatically login as that identity on connection.
+
 ## Best Practices
 
  * Configure a reasonable retention policy for each plan. Backrest performs well up to a history of ~1000s of snapshots but too many may eventually slow performance.
