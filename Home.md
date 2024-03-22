@@ -57,7 +57,7 @@ Backups are run automatically based on the scheduled specified in your plan. You
 
 ## Authentication
 
-Backrest requires authentication by default. This is to protect your data as backrest listens on all interfaces e.g. `0.0.0.0:9898`. 
+Backrest requires authentication by default. This is to protect your data as backrest listens on all interfaces e.g. `0.0.0.0:9898`. By default Backrest authenticates with a bearer token set in the `Authorization` header on it's requests, if running into auth issues ensure your reverse proxy isn't dropping or modifying this value. Alternatively you can look at setting basic auth headers with your reverse proxy.
 
 ### Disabling Authentication (Dangerous)
 
